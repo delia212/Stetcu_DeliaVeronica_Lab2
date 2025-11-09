@@ -18,13 +18,14 @@ namespace Stetcu_DeliaVeronica_Lab2.Models
         [DataType(DataType.Date)]
         public DateTime PublishingDate { get; set; }
 
+        public int? AuthorID { get; set; }
+        public Author? Author { get; set; }
+
         public int? PublisherID { get; set; }
 
         public Publisher? Publisher { get; set; } 
-
-        public int? AuthorID { get; set; }
-        public Author? Author { get; set; }
+        public ICollection<Borrowing>? Borrowings { get; set; }
         public ICollection<BookCategory>? BookCategories { get; set; }
 
     }    
-    }
+}
